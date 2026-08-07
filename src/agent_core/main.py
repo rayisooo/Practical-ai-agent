@@ -24,6 +24,14 @@ def run_agent(user_prompt):
 
 
 if __name__ == "__main__":
-    input_prompt = input("Enter your prompt: ")
-    result = run_agent(input_prompt)
-    print(result)
+
+    # input_prompt = input("Enter your prompt: ")
+    # result = run_agent(input_prompt)
+    # print(result)
+
+    with open("/Users/raymondotoadese/jpm_smart_agent/rfq.json", "r", encoding="utf-8") as f:
+        notes = json.load(f)
+
+    for note in notes:
+        result = run_agent(note["text"])        # The entire dictionary
+        print(result)

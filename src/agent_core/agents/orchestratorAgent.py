@@ -2,12 +2,14 @@ from anthropic import Anthropic
 from agent_core.config import settings
 from agent_core.agents.researcher import ResearchAgent
 from agent_core.agents.rfq_agent import RFQAgent
+from agent_core.agents.live_rfq_agent import LiveRFQAgent
 
 client = Anthropic(api_key=settings.anthropic_api_key)
 
 AGENTS = {
     "researcher": ResearchAgent.run_agent,
-    "rfq": RFQAgent.run_agent
+    # "rfq": RFQAgent.run_agent
+    "rfq": LiveRFQAgent.run_agent
 }
 
 ROUTE_TOOL = {
@@ -35,7 +37,7 @@ class OrchestratorAgent:
             Agents:
             - Researcher Agent: Responsible for gathering information and providing insights based on user queries. 
               It has access to tools like web_search, ticker_quote, and balance_sheet.
-            - RFQ Agent: Responsible for handling request for quotes (RFQs) for clients.
+            - live RFQ Agent: Responsible for handling request for quotes (RFQs) for clients.
             """
         )
 

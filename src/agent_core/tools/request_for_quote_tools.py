@@ -1,7 +1,8 @@
 
 #Python functions that return these exact payloads when your agent triggers them.
+from agent_core.agents.registry import register_tool
 
-
+@register_tool("get_market_spot_price")
 def get_market_spot_price(underlying_basket):
     # Simulate fetching spot prices for a given underlying basket
     result = {
@@ -18,6 +19,7 @@ def get_market_spot_price(underlying_basket):
 # agent should orchestrate these functions to return the exact payloads when triggered. The agent should be 
 # able to call these functions based on user input or other triggers, and the functions will return the 
 # corresponding data in the specified format.
+@register_tool("qtr_derivative_pricing_engine")
 def qtr_derivative_pricing_engine():
     # Simulate derivative pricing for a given underlying basket
     result = {
